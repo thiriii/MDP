@@ -2,26 +2,121 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+html, body, #__next {
+  height: 100%;
+  min-height: 100vh;
+  background-color: #1e1e1e !important;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
+}
+
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+
+h1 {
+  font-weight: 800;
+  font-size: 80px;            /* text-6xl */
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+
+
+button {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+
+
+.table-grid {
+  border-collapse: collapse;
+  background: transparent;
+}
+
+
+.table-grid td span,
+.table-grid th span {
+  color: #e5e7eb;             /* near-white */
+  background: transparent;
+}
+
+.table-grid td:not(.axis):not([class*="bg-"]),
+.table-grid th:not(.axis):not([class*="bg-"]) {
+  background: transparent;
+  color: #e5e7eb;
+}
+
+
+.table-grid td:not(.axis):not([class*="border-l-4"]):not([class*="border-r-4"])
+            :not([class*="border-t-4"]):not([class*="border-b-4"]),
+.table-grid th:not(.axis) {
+  border: 1px solid #9ca3af;   /* gray-400 lines for visibility */
+}
+
+
+.table-grid td.axis,
+.table-grid th.axis {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0;
+}
+
+
+.table-grid td.axis > *,
+.table-grid th.axis > * {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+
+
+.card-panel {
+  background-color: #f9fafb; 
+  color: #111827;              
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.card-panel h2 {
+  color: #111827;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+
+.card-panel,
+.card-panel * {
+  color: #111827 !important;
+}
+
+/* Keep button text inside cards white for contrast */
+.card-panel .btn,
+.card-panel .btn-success,
+.card-panel .btn-warning,
+.card-panel .btn-error {
+  color: #ffffff !important;
+}
+
+/* If any bg-gray-50 cards are used, ensure text is dark */
+.bg-gray-50,
+.bg-gray-50 * {
+  color: #111827 !important;
 }
